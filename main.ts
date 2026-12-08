@@ -17,5 +17,11 @@ const LINE =
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
+// Gate (revisi sesi utama): entri harus lolos aturan bounty — 1..199 karakter,
+// bukan hanya spasi — sebelum ditulis. Output tidak berubah: LINE 142 karakter.
+if (LINE.length < 1 || LINE.length > 199 || LINE.trim().length === 0) {
+  throw new Error(`entry length ${LINE.length} outside 1..199 chars`);
+}
+
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), LINE, "utf8");
